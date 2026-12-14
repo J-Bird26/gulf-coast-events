@@ -17,8 +17,8 @@
    "latlong": "30.35,-89.25",
    "radius": 45,
    "page": "https://www.ticketmaster.com",
-   "enabled": true,
-   "note": "Official Discovery API; free key saved as GitHub secret TICKETMASTER_KEY. Covers venues like the Coast Coliseum, casino theaters and the Saenger. Events outside the 8 towns are dropped."
+   "enabled": false,
+   "note": "Turned off 2026-12-13: signup needs a company name and email, which the site owner chose not to give."
   },
   {
    "name": "St. Tammany Parish Library (Slidell branches)",
