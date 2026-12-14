@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coast Happenings: Gulf Coast events</title>
+<meta name="description" content="Festivals, markets, music and holiday events from Slidell to Biloxi, in one place and linked to the original listings.">
+<meta name="claude:search" content="A community events website for towns along the northern Gulf Coast, with an illustrated beach header and a seasonal touch such as falling snow. Visitors filter events by town, by day range and by type, search by name, and tap through to the original listing. It resembles a small-town community calendar or what's-on guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf7ef,#0d1b2a);--card:light-dark(#ffffff,#13263a);--ink:light-dark(#10283d,#eef3f7);--soft:light-dark(#4f6577,#a9bccb);
+--gulf:#0f4c6e;--sea:#1f7a9c;--sand:light-dark(#f1e4c8,#1b3148);--coral:#e85d4a;--line:light-dark(#e3dccd,#24405a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:50}
+.note{background:var(--coral);color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+nav{background:var(--gulf);color:#fff}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;flex-wrap:wrap}
+.logo{font-family:Fraunces,serif;font-size:22px;font-weight:700}
+nav .links{display:flex;gap:18px;font-weight:600;font-size:15px;flex-wrap:wrap}
+nav .links a{text-decoration:none;opacity:.9}
+button{font:inherit;cursor:pointer}
+.snowbtn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:22px;padding:8px 14px;min-height:44px}
+header{position:relative;background:linear-gradient(#0f4c6e 0%,#2a6f93 55%,#7fb6cc 100%);color:#fff;overflow:hidden}
+header .wrap{position:relative;z-index:2;padding-top:56px;padding-bottom:240px}
+header h1{font-size:clamp(34px,6vw,56px);max-width:15ch}
+header p{font-size:18px;max-width:52ch;margin:14px 0 0;opacity:.95}
+header svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:230px;z-index:1}
+.towns{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:22px;padding:9px 15px;min-height:44px;font-weight:600;font-size:15px}
+header .chip{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.4);color:#fff}
+.chip[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}
+.tools{background:var(--sand);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.tools .wrap{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-top:12px;padding-bottom:12px}
+.tools input{flex:1 1 240px;font:inherit;font-size:16px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.tools select{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;padding-top:28px;padding-bottom:48px}
+@media(max-width:900px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+.day{margin-bottom:26px}
+.season{background:var(--sand);border-radius:16px;padding:18px;margin-bottom:28px}.season h2{font-size:24px;margin-bottom:4px}.season p{margin:0 0 12px;color:var(--soft);font-size:15px}.season .ev{margin-bottom:8px}
+.day h2{font-size:24px;margin-bottom:12px;display:flex;gap:10px;align-items:baseline}
+.day h2 small{font-family:"Nunito Sans",sans-serif;font-size:14px;color:var(--soft);font-weight:600}
+.ev{display:grid;grid-template-columns:78px minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px}
+.time{font-weight:700;color:var(--sea);font-size:15px}
+:root[data-theme=dark] .time{color:#7fc4dd}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .time{color:#7fc4dd}}
+.ev h3{font-size:19px;margin-bottom:4px}
+.meta{color:var(--soft);font-size:15px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tag{font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px;background:var(--sand)}
+.tag.town{background:var(--gulf);color:#fff}
+.tag.fake{background:transparent;border:1px dashed var(--soft);color:var(--soft)}
+.via{font-size:13px;color:var(--soft)}
+.src{font-size:14px;font-weight:700;color:var(--coral);text-decoration:none;display:inline-block;margin-top:8px}
+.empty{padding:30px;text-align:center;color:var(--soft);background:var(--card);border-radius:14px;border:1px dashed var(--line)}
+aside .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+aside h3{font-size:20px;margin-bottom:8px}
+aside ul{margin:0;padding-left:18px;font-size:15px}
+aside .big{font-family:Fraunces,serif;font-size:44px;color:var(--coral);line-height:1}
+.add{display:block;text-align:center;background:var(--coral);color:#fff;text-decoration:none;border-radius:10px;padding:12px;font-weight:700;margin-top:10px}
+footer{background:var(--gulf);color:#dfeaf1;font-size:14px}
+footer .wrap{padding-top:26px;padding-bottom:26px;display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){#snow{display:none}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<nav><div class="wrap">
+<div class="logo">Coast Happenings</div>
+<div class="links"><a href="#events">Events</a><a href="#add">Add an event</a><a href="#about">About</a></div>
+<button class="snowbtn" id="snowBtn" aria-pressed="true">Snow: on</button>
+</div></nav>
+<header><div class="wrap">
+<h1>What's happening on the Coast</h1>
+<p>Festivals, markets, music and holiday lights from Slidell to Biloxi, gathered in one place and linked back to the people putting them on.</p>
+<div class="towns" id="towns"></div>
+</div>
+<svg viewBox="0 0 1200 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path d="M0 120 Q300 100 600 118 T1200 110 V230 H0Z" fill="#1b6385"/>
+<path d="M0 150 Q300 135 600 152 T1200 145 V230 H0Z" fill="#14567a"/>
+<g transform="translate(930 20)">
+<rect x="22" y="20" width="26" height="110" fill="#fff"/><rect x="22" y="44" width="26" height="10" fill="#e85d4a"/><rect x="22" y="78" width="26" height="10" fill="#e85d4a"/>
+<rect x="16" y="10" width="38" height="12" fill="#10283d"/><rect x="26" y="0" width="18" height="12" fill="#ffe9a8"/>
+<path d="M44 6 L150 -10 L150 22Z" fill="#ffe9a8" opacity=".35"/>
+<text x="35" y="150" text-anchor="middle" font-size="13" fill="#fff" font-family="Nunito Sans,sans-serif">Biloxi Lighthouse</text>
+</g>
+<g fill="#7a5a3a"><rect x="120" y="140" width="380" height="8"/><rect x="140" y="148" width="5" height="40"/><rect x="220" y="148" width="5" height="40"/><rect x="300" y="148" width="5" height="40"/><rect x="380" y="148" width="5" height="40"/><rect x="460" y="148" width="5" height="40"/></g>
+<text x="300" y="132" text-anchor="middle" font-size="13" fill="#fff" font-family="Nunito Sans,sans-serif">Fishing pier</text>
+<g fill="#5c8a4f"><path d="M640 175 q-30 -40 0 -70 q30 30 0 70Z"/><rect x="637" y="160" width="6" height="30" fill="#6b4a2e"/></g>
+<path d="M0 190 Q400 170 800 186 T1200 180 V230 H0Z" fill="#f1e4c8"/>
+</svg>
+</header>
+<div class="tools"><div class="wrap">
+<label for="q" class="sr" hidden>Search</label>
+<input id="q" type="search" placeholder="Search events, places, music, Santa...">
+<select id="when" aria-label="When"><option value="all">Any day</option><option value="week">Next 7 days</option><option value="weekend">This weekend</option></select>
+<select id="kind" aria-label="Type"><option value="all">All types</option></select>
+</div></div>
+<main id="events"><div class="wrap">
+<div><section id="season"></section><section id="list"></section></div>
+<aside>
+<div class="box"><div class="big" id="count">0</div><div>events in the next three weeks</div></div>
+<div class="box" id="add"><h3>Hosting something?</h3><p style="margin:0;font-size:15px">Churches, schools, bars, nonprofits and anyone else can send their event in. It shows up after a quick check.</p><a class="add" id="addbtn" href="#add">Add your event</a></div>
+<div class="box" id="about"><h3>Where listings come from</h3><ul>
+<li>City and county calendars</li><li>Library calendars</li><li>Tourism boards, with permission</li><li>Events people send in</li></ul>
+<p style="font-size:14px;color:var(--soft);margin-bottom:0">Every event links to its original page, so details are always checked at the source.</p></div>
+</aside>
+</div></main>
+<footer><div class="wrap"><div>Coast Happenings · Slidell · Waveland · Bay St. Louis · Hancock County · Pass Christian · Long Beach · Gulfport · Biloxi</div><div><span id="updated"></span> · Every event links to its original listing. Check details there before you go.</div></div></footer>
+<script>
+{
+const TOWNS=['Slidell','Waveland','Bay St. Louis','Hancock County','Pass Christian','Long Beach','Gulfport','Biloxi'];
+const SUBMIT_URL=''; // the "Add your event" form, once set up
+let E=[];
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=parse(key(new Date()));
+const end=new Date(today);end.setDate(end.getDate()+21);
+const picked=new Set();
+const $=id=>document.getElementById(id);
+$('towns').innerHTML=['All towns',...TOWNS].map(t=>`<button class="chip" data-t="${esc(t)}" aria-pressed="${t==='All towns'}">${esc(t)}</button>`).join('');
+
+let saved={};try{saved=JSON.parse(localStorage.getItem('gce')||'{}')}catch(e){}
+(saved.towns||[]).forEach(t=>picked.add(t));
+function syncChips(){for(const b of $('towns').children){const t=b.dataset.t;b.setAttribute('aria-pressed',t==='All towns'?!picked.size:picked.has(t))}}
+$('towns').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;if(t==='All towns')picked.clear();else picked.has(t)?picked.delete(t):picked.add(t);syncChips();
+fetch('events.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{E=d.events.map(e=>({...e,category:e.category||'Community'}));
+const kinds=[...new Set(E.map(e=>e.category))].sort();$('kind').innerHTML='<option value="all">All types</option>'+kinds.map(k=>`<option>${esc(k)}</option>`).join('');
+$('updated').textContent='Updated '+new Date(d.updated).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});draw()})
+.catch(()=>{$('list').innerHTML='<div class="empty">Events could not load. Please try again in a minute.</div>'});
+const ab=$('addbtn');if(SUBMIT_URL){ab.href=SUBMIT_URL;ab.target='_blank'}else{ab.textContent='Event sign-ups open soon';ab.removeAttribute('href')}try{localStorage.setItem('gce',JSON.stringify({towns:[...picked]}))}catch(e){}};
+function inWhen(day){const d=parse(day);if(d<today||d>end)return false;const w=$('when').value;
+if(w==='week'){const x=new Date(today);x.setDate(x.getDate()+7);return d<x}
+if(w==='weekend'){const f=new Date(today);while(f.getDay()!==0)f.setDate(f.getDate()+1);const s=new Date(f);s.setDate(s.getDate()-2);return d>=s&&d<=f}
+return true}
+function draw(){const q=$('q').value.trim().toLowerCase(),k=$('kind').value;const byDay={},long=[];let total=new Set();
+for(const e of E){if(picked.size&&!picked.has(e.town))continue;if(k!=='all'&&e.category!==k)continue;
+if(q&&!(e.title+' '+e.place+' '+e.town+' '+e.category).toLowerCase().includes(q))continue;
+const hit=e.days.filter(inWhen);if(!hit.length)continue;total.add(e);
+if(e.days.length>5){long.push([e,hit]);continue}
+for(const d of hit)(byDay[d]=byDay[d]||[]).push(e)}
+const card=(e,t)=>`<article class="ev"><div class="time">${esc(t)}</div><div><h3>${esc(e.title)}</h3><div class="meta">${esc(e.place)}</div><div class="tags"><span class="tag town">${esc(e.town)}</span><span class="tag">${esc(e.category)}</span></div>${e.url?`<a class="src" href="${esc(e.url)}" target="_blank" rel="noopener">See the original listing</a> <span class="via">via ${esc(e.source||"")}</span>`:''}</div></article>`;
+const md=d=>parse(d).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+$('season').innerHTML=long.length?`<div class="season"><h2>Going on all season</h2><p>Running on many nights, so they're listed once here instead of every day.</p>${long.map(([e,h])=>card(e,md(h[0])+' to '+md(h[h.length-1])).replace('</h3>','</h3><div class="meta">'+esc(e.time)+'</div>')).join('')}</div>`:'';
+$('count').textContent=total.size;
+const days=Object.keys(byDay).sort();
+if(!days.length&&!long.length){$('list').innerHTML=`<div class="empty">Nothing listed yet${picked.size===1?' for '+esc([...picked][0]):''}. Know of something? ${SUBMIT_URL?'<a href="'+esc(SUBMIT_URL)+'">Add it here</a>.':'Event sign-ups open soon.'}</div>`;return}
+$('list').innerHTML=days.map(d=>{const dt=parse(d);const label=dt.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+const rel=(dt-today)/864e5;const sm=rel===0?'Today':rel===1?'Tomorrow':'';
+return `<div class="day"><h2>${esc(label)} <small>${sm}</small></h2>`+byDay[d].map(e=>card(e,e.time)).join('')+'</div>'}).join('')}
+['q','when','kind'].forEach(id=>$(id).addEventListener('input',draw));
+syncChips();
+fetch('events.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{E=d.events.map(e=>({...e,category:e.category||'Community'}));
+const kinds=[...new Set(E.map(e=>e.category))].sort();$('kind').innerHTML='<option value="all">All types</option>'+kinds.map(k=>`<option>${esc(k)}</option>`).join('');
+$('updated').textContent='Updated '+new Date(d.updated).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});draw()})
+.catch(()=>{$('list').innerHTML='<div class="empty">Events could not load. Please try again in a minute.</div>'});
+const ab=$('addbtn');if(SUBMIT_URL){ab.href=SUBMIT_URL;ab.target='_blank'}else{ab.textContent='Event sign-ups open soon';ab.removeAttribute('href')}
+
+// seasonal touch: snow in December and early January, Mardi Gras confetti during Carnival
+function fatTuesday(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1;const x=new Date(y,mo-1,da);x.setDate(x.getDate()-47);return x}
+const Y=today.getFullYear(),M=today.getMonth(),D=today.getDate();
+const season=(M===11||(M===0&&D<6))?'snow':(today>=new Date(Y,0,6)&&today<=fatTuesday(Y))?'carnival':'';
+const cv=$('snow'),cx=cv.getContext('2d');let flakes=[],on=true,raf;
+const COLORS=season==='carnival'?['#7b2d8e','#1f8a3b','#e8b923']:['rgba(255,255,255,.9)'];
+function size(){cv.width=innerWidth;cv.height=innerHeight;flakes=Array.from({length:Math.min(140,Math.round(innerWidth/9))},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:1+Math.random()*2.6,s:.4+Math.random()*1.1,w:Math.random()*6,c:COLORS[Math.floor(Math.random()*COLORS.length)]}))}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);cx.shadowColor='rgba(15,76,110,.35)';cx.shadowBlur=3;
+for(const f of flakes){f.y+=f.s;f.w+=.01;f.x+=Math.sin(f.w)*.4;if(f.y>cv.height){f.y=-5;f.x=Math.random()*cv.width}cx.fillStyle=f.c;cx.beginPath();
+if(season==='carnival')cx.fillRect(f.x,f.y,f.r*2.2,f.r*1.2);else{cx.arc(f.x,f.y,f.r,0,7);cx.fill()}}
+raf=requestAnimationFrame(tick)}
+const label=season==='carnival'?'Confetti':'Snow';
+let pref=null;try{pref=localStorage.getItem('gce-fx')}catch(e){}
+if(!season){$('snowBtn').hidden=true}else{
+const ro=new ResizeObserver(size);ro.observe(document.body);size();
+on=pref!=='off'&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const show=()=>{$('snowBtn').textContent=label+': '+(on?'on':'off');$('snowBtn').setAttribute('aria-pressed',on)};show();
+if(on)tick();
+$('snowBtn').onclick=()=>{on=!on;show();try{localStorage.setItem('gce-fx',on?'on':'off')}catch(e){}if(on){tick()}else{cancelAnimationFrame(raf);cx.clearRect(0,0,cv.width,cv.height)}};}
+}
+</script>
+</body>
+</html>

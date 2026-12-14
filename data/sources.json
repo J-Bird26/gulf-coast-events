@@ -1,0 +1,9 @@
+{
+  "_how": "Each calendar feed the site may read. Only set enabled to true once the owner offers the feed openly or has said yes. The updater also checks each site's robots.txt and skips any feed it disallows.",
+  "feeds": [
+    {"name": "City of Pass Christian", "town": "Pass Christian", "type": "ical", "url": "https://pass-christian.com/events/list/?ical=1", "page": "https://pass-christian.com/events/", "enabled": false, "note": "Feed exists but robots.txt blocks automated reading (checked 2026-12-13). Ask the city."},
+    {"name": "Hancock County Library System", "town": "Hancock County", "type": "ical", "url": "", "page": "https://hcls.librarycalendar.com/events/list", "enabled": false, "note": "Feed address not confirmed; robots.txt blocks automated reading. Ask the library."},
+    {"name": "Coastal Mississippi (tourism board)", "town": "", "type": "ical", "url": "", "page": "https://coastalmississippi.com/events/", "enabled": false, "note": "No public feed. Ask for permission or a partner feed."},
+    {"name": "Visit The Northshore (St. Tammany tourism)", "town": "Slidell", "type": "ical", "url": "", "page": "https://www.visitthenorthshore.com/events/", "enabled": false, "note": "No public feed. Ask for permission or a partner feed."}
+  ]
+}
