@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T00:37:53.098Z",
+ "updated": "2026-12-14T00:41:28.819Z",
  "events": [
   {
    "title": "Harbor Lights Winter Festival",
@@ -229,5 +229,17 @@
    ]
   }
  ],
- "meetings": []
+ "meetings": [
+  {
+   "name": "Waveland CoDA Meeting",
+   "fellowship": "CoDA",
+   "town": "Waveland",
+   "place": "Lutheran Church of the Pines, 309 Hwy 90. Door is locked: see the CoDA listing for arrival and Zoom details.",
+   "weekday": 2,
+   "time": "6:30 pm",
+   "sort": "18:30",
+   "format": "Open, in person and Zoom",
+   "url": "https://coda.org/meeting/waveland-coda-meeting/"
+  }
+ ]
 }
