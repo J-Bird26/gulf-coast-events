@@ -116,5 +116,6 @@ const events = all
   .filter(e => e.days.length && TOWNS.includes(e.town))
   .filter(e => { const k = e.title.toLowerCase().replace(/\W/g, '') + e.days[0]; if (seen.has(k)) return false; seen.add(k); return true; });
 
-await writeFile(new URL('site/events.json', ROOT), JSON.stringify({ updated: new Date().toISOString(), events }, null, 1));
-console.log(`wrote ${events.length} events (${today} to ${last})`);
+const meetings = JSON.parse(await readFile(new URL('data/meetings.json', ROOT), 'utf8')).filter(m => TOWNS.includes(m.town));
+await writeFile(new URL('site/events.json', ROOT), JSON.stringify({ updated: new Date().toISOString(), events, meetings }, null, 1));
+console.log(`wrote ${events.length} events, ${meetings.length} meetings (${today} to ${last})`);

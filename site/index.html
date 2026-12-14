@@ -67,6 +67,12 @@ aside .big{font-family:Fraunces,serif;font-size:44px;color:var(--coral);line-hei
 .add{display:block;text-align:center;background:var(--coral);color:#fff;text-decoration:none;border-radius:10px;padding:12px;font-weight:700;margin-top:10px}
 footer{background:var(--gulf);color:#dfeaf1;font-size:14px}
 footer .wrap{padding-top:26px;padding-bottom:26px;display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
+.rec{background:var(--sand);border-top:1px solid var(--line)}.rec .wrap{padding-top:36px;padding-bottom:44px}
+.rec h2{font-size:clamp(28px,4vw,38px)}.lede{max-width:68ch;color:var(--soft);margin:10px 0 22px}
+.recgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px}@media(max-width:900px){.recgrid{grid-template-columns:minmax(0,1fr)}}
+.rec .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;align-self:start}.rec h3{font-size:20px;margin-bottom:8px}
+.finders{margin:0;padding-left:18px}.finders li{margin:6px 0}.small{font-size:14px;color:var(--soft);margin-bottom:0}
+.mday{font-family:Fraunces,serif;font-size:21px;margin:18px 0 10px}.mday:first-child{margin-top:0}
 @media(prefers-reduced-motion:reduce){#snow{display:none}}
 </style>
 </head>
@@ -74,7 +80,7 @@ footer .wrap{padding-top:26px;padding-bottom:26px;display:flex;gap:20px;justify-
 <canvas id="snow" aria-hidden="true"></canvas>
 <nav><div class="wrap">
 <div class="logo">Coast Happenings</div>
-<div class="links"><a href="#events">Events</a><a href="#add">Add an event</a><a href="#about">About</a></div>
+<div class="links"><a href="#events">Events</a><a href="#meetings">Recovery meetings</a><a href="#add">Add an event</a><a href="#about">About</a></div>
 <button class="snowbtn" id="snowBtn" aria-pressed="true">Snow: on</button>
 </div></nav>
 <header><div class="wrap">
@@ -113,12 +119,27 @@ footer .wrap{padding-top:26px;padding-bottom:26px;display:flex;gap:20px;justify-
 <p style="font-size:14px;color:var(--soft);margin-bottom:0">Every event links to its original page, so details are always checked at the source.</p></div>
 </aside>
 </div></main>
+<section id="meetings" class="rec"><div class="wrap">
+<h2>Recovery meetings</h2>
+<p class="lede">Weekly 12-step meetings in the towns above. Use the town buttons at the top to narrow the list. Meeting times change, so check with the group or its official meeting finder before you go.</p>
+<div class="recgrid"><div id="mlist"></div>
+<div class="box"><h3>Official meeting finders</h3><ul class="finders">
+<li><a href="https://www.aa.org/find-aa" target="_blank" rel="noopener">Alcoholics Anonymous (AA)</a></li>
+<li><a href="https://na.org/meetingsearch/" target="_blank" rel="noopener">Narcotics Anonymous (NA)</a></li>
+<li><a href="https://al-anon.org" target="_blank" rel="noopener">Al-Anon and Alateen</a></li>
+<li><a href="https://coda.org/find-a-meeting/" target="_blank" rel="noopener">Co-Dependents Anonymous (CoDA)</a></li>
+<li><a href="https://adultchildren.org" target="_blank" rel="noopener">Adult Children of Alcoholics (ACA)</a></li>
+<li><a href="https://oa.org" target="_blank" rel="noopener">Overeaters Anonymous (OA)</a></li>
+<li><a href="https://nar-anon.org" target="_blank" rel="noopener">Nar-Anon</a></li>
+<li><a href="https://gamblersanonymous.org/mtgdirMS.html" target="_blank" rel="noopener">Gamblers Anonymous (Mississippi list)</a></li>
+</ul><p class="small">If you are in crisis, call or text 988, any time.</p></div></div>
+</div></section>
 <footer><div class="wrap"><div>Coast Happenings · Slidell · Waveland · Bay St. Louis · Hancock County · Pass Christian · Long Beach · Gulfport · Biloxi</div><div><span id="updated"></span> · Every event links to its original listing. Check details there before you go.</div></div></footer>
 <script>
 {
 const TOWNS=['Slidell','Waveland','Bay St. Louis','Hancock County','Pass Christian','Long Beach','Gulfport','Biloxi'];
 const SUBMIT_URL=''; // the "Add your event" form, once set up
-let E=[];
+let E=[],MT=[];const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const pad=n=>String(n).padStart(2,'0');
 const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
@@ -133,7 +154,7 @@ let saved={};try{saved=JSON.parse(localStorage.getItem('gce')||'{}')}catch(e){}
 (saved.towns||[]).forEach(t=>picked.add(t));
 function syncChips(){for(const b of $('towns').children){const t=b.dataset.t;b.setAttribute('aria-pressed',t==='All towns'?!picked.size:picked.has(t))}}
 $('towns').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;if(t==='All towns')picked.clear();else picked.has(t)?picked.delete(t):picked.add(t);syncChips();
-fetch('events.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{E=d.events.map(e=>({...e,category:e.category||'Community'}));
+fetch('events.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{MT=d.meetings||[];E=d.events.map(e=>({...e,category:e.category||'Community'}));
 const kinds=[...new Set(E.map(e=>e.category))].sort();$('kind').innerHTML='<option value="all">All types</option>'+kinds.map(k=>`<option>${esc(k)}</option>`).join('');
 $('updated').textContent='Updated '+new Date(d.updated).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});draw()})
 .catch(()=>{$('list').innerHTML='<div class="empty">Events could not load. Please try again in a minute.</div>'});
@@ -142,6 +163,10 @@ function inWhen(day){const d=parse(day);if(d<today||d>end)return false;const w=$
 if(w==='week'){const x=new Date(today);x.setDate(x.getDate()+7);return d<x}
 if(w==='weekend'){const f=new Date(today);while(f.getDay()!==0)f.setDate(f.getDate()+1);const s=new Date(f);s.setDate(s.getDate()-2);return d>=s&&d<=f}
 return true}
+function drawMeetings(){const ms=MT.filter(m=>!picked.size||picked.has(m.town));
+if(!ms.length){$('mlist').innerHTML=`<div class="empty">No meetings listed${picked.size===1?' for '+esc([...picked][0]):''} yet. The official finders on the right have full, current lists.</div>`;return}
+const t=today.getDay(),order=[0,1,2,3,4,5,6].map(i=>(t+i)%7);
+$('mlist').innerHTML=order.filter(d=>ms.some(m=>m.weekday===d)).map(d=>`<h3 class="mday">${WD[d]}${d===t?' (today)':''}</h3>`+ms.filter(m=>m.weekday===d).sort((a,b)=>(a.sort||'').localeCompare(b.sort||'')).map(m=>`<article class="ev"><div class="time">${esc(m.time)}</div><div><h3>${esc(m.name)}</h3><div class="meta">${esc(m.place)}</div><div class="tags"><span class="tag town">${esc(m.town)}</span><span class="tag">${esc(m.fellowship)}</span>${m.format?`<span class="tag">${esc(m.format)}</span>`:''}</div>${m.url?`<a class="src" href="${esc(m.url)}" target="_blank" rel="noopener">Meeting details</a>`:''}</div></article>`).join('')).join('')}
 function draw(){const q=$('q').value.trim().toLowerCase(),k=$('kind').value;const byDay={},long=[];let total=new Set();
 for(const e of E){if(picked.size&&!picked.has(e.town))continue;if(k!=='all'&&e.category!==k)continue;
 if(q&&!(e.title+' '+e.place+' '+e.town+' '+e.category).toLowerCase().includes(q))continue;
@@ -151,7 +176,7 @@ for(const d of hit)(byDay[d]=byDay[d]||[]).push(e)}
 const card=(e,t)=>`<article class="ev"><div class="time">${esc(t)}</div><div><h3>${esc(e.title)}</h3><div class="meta">${esc(e.place)}</div><div class="tags"><span class="tag town">${esc(e.town)}</span><span class="tag">${esc(e.category)}</span></div>${e.url?`<a class="src" href="${esc(e.url)}" target="_blank" rel="noopener">See the original listing</a> <span class="via">via ${esc(e.source||"")}</span>`:''}</div></article>`;
 const md=d=>parse(d).toLocaleDateString('en-US',{month:'short',day:'numeric'});
 $('season').innerHTML=long.length?`<div class="season"><h2>Going on all season</h2><p>Running on many nights, so they're listed once here instead of every day.</p>${long.map(([e,h])=>card(e,md(h[0])+' to '+md(h[h.length-1])).replace('</h3>','</h3><div class="meta">'+esc(e.time)+'</div>')).join('')}</div>`:'';
-$('count').textContent=total.size;
+$('count').textContent=total.size;drawMeetings();
 const days=Object.keys(byDay).sort();
 if(!days.length&&!long.length){$('list').innerHTML=`<div class="empty">Nothing listed yet${picked.size===1?' for '+esc([...picked][0]):''}. Know of something? ${SUBMIT_URL?'<a href="'+esc(SUBMIT_URL)+'">Add it here</a>.':'Event sign-ups open soon.'}</div>`;return}
 $('list').innerHTML=days.map(d=>{const dt=parse(d);const label=dt.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
@@ -159,7 +184,7 @@ const rel=(dt-today)/864e5;const sm=rel===0?'Today':rel===1?'Tomorrow':'';
 return `<div class="day"><h2>${esc(label)} <small>${sm}</small></h2>`+byDay[d].map(e=>card(e,e.time)).join('')+'</div>'}).join('')}
 ['q','when','kind'].forEach(id=>$(id).addEventListener('input',draw));
 syncChips();
-fetch('events.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{E=d.events.map(e=>({...e,category:e.category||'Community'}));
+fetch('events.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{MT=d.meetings||[];E=d.events.map(e=>({...e,category:e.category||'Community'}));
 const kinds=[...new Set(E.map(e=>e.category))].sort();$('kind').innerHTML='<option value="all">All types</option>'+kinds.map(k=>`<option>${esc(k)}</option>`).join('');
 $('updated').textContent='Updated '+new Date(d.updated).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});draw()})
 .catch(()=>{$('list').innerHTML='<div class="empty">Events could not load. Please try again in a minute.</div>'});
