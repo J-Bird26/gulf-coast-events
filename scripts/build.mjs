@@ -24,6 +24,11 @@ const last = addDays(today, DAYS_AHEAD);
 function expand(e) {
   if (e.days) return e.days;
   if (e.from) { const out = []; for (let d = e.from; d <= (e.to || e.from); d = addDays(d, 1)) out.push(d); return out; }
+  if (e.repeat?.weekly) { // e.g. {weekly:[2,4]} = every Tuesday and Thursday
+    const out = []; const stop = e.to && e.to < last ? e.to : last;
+    for (let d = today; d <= stop; d = addDays(d, 1)) if (e.repeat.weekly.includes(parse(d).getUTCDay())) out.push(d);
+    return out;
+  }
   if (e.repeat) { // e.g. {nth:2, weekday:6} = second Saturday of each month
     const out = []; let d = parse(today); d.setUTCDate(1);
     for (let i = 0; i < 5; i++) {
@@ -96,9 +101,10 @@ async function readFeed(f) {
   const events = [];
   for (const e of parseIcs(await r.text())) {
     const s = e.DTSTART && icsWhen(e.DTSTART); if (!s || !e.SUMMARY) continue;
+    if (f.skip && new RegExp(f.skip, 'i').test(e.SUMMARY.value)) continue;
     const end = e.DTEND && icsWhen(e.DTEND);
     const days = [s.day]; if (end && end.day > s.day) { for (let d = addDays(s.day, 1); d < end.day || (d === end.day && end.time !== 'All day'); d = addDays(d, 1)) days.push(d); }
-    const place = e.LOCATION?.value || '';
+    const place = (e.LOCATION?.value || '').replace(/, United States$/, '');
     events.push({ title: e.SUMMARY.value, town: guessTown(place + ' ' + e.SUMMARY.value, f.town), place, days, time: s.time, category: e.CATEGORIES?.value.split(',')[0] || 'Community', url: e.URL?.value || f.page, source: f.name });
   }
   console.log(`${f.name}: ${events.length} events`);

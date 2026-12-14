@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T00:48:37.803Z",
+ "updated": "2026-12-14T13:44:56.480Z",
  "events": [
   {
    "title": "Harbor Lights Winter Festival",
@@ -10,7 +10,6 @@
    "url": "https://www.wlox.com/2026/11/01/tis-season-lights-festivals-holiday-fun-south-mississippi/",
    "source": "WLOX holiday guide",
    "days": [
-    "2026-12-13",
     "2026-12-14",
     "2026-12-15",
     "2026-12-16",
@@ -225,6 +224,81 @@
    "days": [
     "2027-01-09",
     "2027-02-13",
+    "2027-03-13"
+   ]
+  },
+  {
+   "title": "Charles R. Hegwood Community Market",
+   "town": "Biloxi",
+   "place": "Howard Ave, under the I-110 overpass",
+   "time": "Tue & Thu, 7 am to 1 pm, weather permitting",
+   "category": "Markets",
+   "url": "https://biloxi.ms.us/residents/parks-recreation/programs/farmers-market",
+   "source": "City of Biloxi",
+   "days": [
+    "2026-12-15",
+    "2026-12-17",
+    "2026-12-22",
+    "2026-12-24",
+    "2026-12-29",
+    "2026-12-31",
+    "2027-01-05",
+    "2027-01-07",
+    "2027-01-12",
+    "2027-01-14",
+    "2027-01-19",
+    "2027-01-21",
+    "2027-01-26",
+    "2027-01-28",
+    "2027-02-02",
+    "2027-02-04",
+    "2027-02-09",
+    "2027-02-11",
+    "2027-02-16",
+    "2027-02-18",
+    "2027-02-23",
+    "2027-02-25",
+    "2027-03-02",
+    "2027-03-04",
+    "2027-03-09",
+    "2027-03-11"
+   ]
+  },
+  {
+   "title": "Farmers Market at the Historic Train Depot",
+   "town": "Gulfport",
+   "place": "Historic Train Depot, downtown Gulfport",
+   "time": "Wednesdays, 9 am to 1 pm (fall season)",
+   "category": "Markets",
+   "url": "https://www.wlox.com/2026/10/14/farmers-market-returns-historic-train-depot-fall-season/",
+   "source": "WLOX",
+   "days": [
+    "2026-12-16",
+    "2026-12-23",
+    "2026-12-30"
+   ]
+  },
+  {
+   "title": "Pass Christian Market",
+   "town": "Pass Christian",
+   "place": "Pass Christian (see listing for location)",
+   "time": "Saturdays, 9 am to 1 pm",
+   "category": "Markets",
+   "url": "https://www.wlox.com/2026/09/06/pass-christian-market-celebrates-20-years/",
+   "source": "WLOX",
+   "days": [
+    "2026-12-19",
+    "2026-12-26",
+    "2027-01-02",
+    "2027-01-09",
+    "2027-01-16",
+    "2027-01-23",
+    "2027-01-30",
+    "2027-02-06",
+    "2027-02-13",
+    "2027-02-20",
+    "2027-02-27",
+    "2027-03-06",
     "2027-03-13"
    ]
   }

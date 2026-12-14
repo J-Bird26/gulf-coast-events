@@ -2,6 +2,16 @@
  "_how": "Each calendar feed the site may read. Only set enabled to true once the owner offers the feed openly or has said yes. The updater also checks each site's robots.txt and skips any feed it disallows. Google Calendar sources use Google's official Calendar API and need a free API key saved in the GitHub secret GOOGLE_API_KEY.",
  "feeds": [
   {
+   "name": "City of Slidell",
+   "town": "Slidell",
+   "type": "ical",
+   "url": "https://myslidell.com/?post_type=tribe_events&ical=1&eventDisplay=list",
+   "page": "https://myslidell.com/events/",
+   "skip": "meeting|commission|council|board of|zoning|hearing|budget",
+   "enabled": true,
+   "note": "City offers this as a public 'subscribe' calendar feed; robots.txt allows all (checked 2026-12-14). Government meetings are skipped."
+  },
+  {
    "name": "Harrison County Library System",
    "town": "",
    "type": "google",
