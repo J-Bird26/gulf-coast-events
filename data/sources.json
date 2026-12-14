@@ -12,6 +12,15 @@
    "note": "Public Google Calendar shown on the library's own calendar page (checked 2026-12-13). Branches: Gulfport, Orange Grove, Biloxi (Margaret Sherry, West Biloxi, Woolmarket), Long Beach, Pass Christian, Saucier, D'Iberville. Saucier and D'Iberville are outside the 8 towns and are dropped."
   },
   {
+   "name": "Ticketmaster (concerts, shows, sports)",
+   "type": "ticketmaster",
+   "latlong": "30.35,-89.25",
+   "radius": 45,
+   "page": "https://www.ticketmaster.com",
+   "enabled": true,
+   "note": "Official Discovery API; free key saved as GitHub secret TICKETMASTER_KEY. Covers venues like the Coast Coliseum, casino theaters and the Saenger. Events outside the 8 towns are dropped."
+  },
+  {
    "name": "St. Tammany Parish Library (Slidell branches)",
    "town": "Slidell",
    "type": "ical",

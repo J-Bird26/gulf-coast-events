@@ -128,12 +128,38 @@ async function readGoogle(f) {
   return events;
 }
 
+// ---- Ticketmaster Discovery API: concerts, shows and sports at coast venues (needs TICKETMASTER_KEY) ----
+async function readTicketmaster(f) {
+  const key = process.env.TICKETMASTER_KEY;
+  if (!key) { console.log(`skip ${f.name}: no TICKETMASTER_KEY yet`); return []; }
+  const events = [];
+  for (let page = 0; page < 5; page++) {
+    const q = new URLSearchParams({ apikey: key, latlong: f.latlong, radius: String(f.radius), unit: 'miles', size: '200', page: String(page), sort: 'date,asc',
+      startDateTime: parse(today).toISOString().slice(0, 19) + 'Z', endDateTime: parse(addDays(last, 1)).toISOString().slice(0, 19) + 'Z' });
+    const r = await fetch(`https://app.ticketmaster.com/discovery/v2/events.json?${q}`);
+    if (!r.ok) { console.log(`skip ${f.name}: HTTP ${r.status}`); break; }
+    const j = await r.json();
+    for (const e of j._embedded?.events || []) {
+      const v = e._embedded?.venues?.[0] || {}; const day = e.dates?.start?.localDate; if (!day) continue;
+      const lt = e.dates.start.localTime; const time = lt ? clock(+lt.slice(0, 2), +lt.slice(3, 5)) : 'Time TBA';
+      const town = guessTown(`${v.city?.name || ''} ${v.name || ''}`, '');
+      const seg = e.classifications?.[0]?.segment?.name;
+      events.push({ title: e.name, town, place: [v.name, v.address?.line1].filter(Boolean).join(', '), days: [day], time,
+        category: seg === 'Music' ? 'Music' : seg === 'Sports' ? 'Sports' : 'Shows', url: e.url, source: 'Ticketmaster' });
+    }
+    if (page + 1 >= (j.page?.totalPages || 0)) break;
+    await new Promise(res => setTimeout(res, 300)); // stay well under the rate limit
+  }
+  console.log(`${f.name}: ${events.length} events`);
+  return events;
+}
+
 // ---- put it together ----
 const manual = JSON.parse(await readFile(new URL('data/manual-events.json', ROOT), 'utf8'));
 const { feeds } = JSON.parse(await readFile(new URL('data/sources.json', ROOT), 'utf8'));
 let all = manual.map(e => ({ ...e, days: expand(e) }));
-for (const f of feeds.filter(f => f.enabled && (f.url || f.calendarId))) {
-  try { all.push(...await (f.type === 'google' ? readGoogle(f) : readFeed(f))); } catch (err) { console.log(`skip ${f.name}: ${err.message}`); }
+for (const f of feeds.filter(f => f.enabled && (f.url || f.calendarId || f.type === 'ticketmaster'))) {
+  try { all.push(...await (f.type === 'google' ? readGoogle(f) : f.type === 'ticketmaster' ? readTicketmaster(f) : readFeed(f))); } catch (err) { console.log(`skip ${f.name}: ${err.message}`); }
 }
 const seen = new Set();
 const events = all
