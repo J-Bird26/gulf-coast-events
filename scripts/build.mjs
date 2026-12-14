@@ -8,6 +8,7 @@ const DAYS_AHEAD = 90;
 const UA = 'GulfCoastEventsBot/1.0 (community events calendar; links back to every listing)';
 const TOWNS = ['Slidell', 'Waveland', 'Bay St. Louis', 'Hancock County', 'Pass Christian', 'Long Beach', 'Gulfport', 'Biloxi'];
 const HANCOCK = ['Kiln', 'Pearlington', 'Diamondhead', 'Hancock'];
+const ALIASES = { 'Margaret Sherry': 'Biloxi', 'West Biloxi': 'Biloxi', 'Woolmarket': 'Biloxi', 'Orange Grove': 'Gulfport', 'Saucier': '', 'D\'Iberville': '', 'Pass Christian': 'Pass Christian', 'Long Beach': 'Long Beach' };
 
 const pad = n => String(n).padStart(2, '0');
 // today's date on the Coast, as YYYY-MM-DD
@@ -83,6 +84,7 @@ const clock = (h, m) => `${h % 12 || 12}${m ? ':' + pad(m) : ''} ${h < 12 ? 'am'
 
 function guessTown(text, fallback) {
   for (const t of TOWNS) if (text.toLowerCase().includes(t.toLowerCase())) return t;
+  for (const [k, v] of Object.entries(ALIASES)) if (text.includes(k)) return v;
   if (HANCOCK.some(h => text.includes(h))) return 'Hancock County';
   return fallback || '';
 }
@@ -103,12 +105,35 @@ async function readFeed(f) {
   return events;
 }
 
+// ---- public Google Calendars, through Google's official Calendar API (needs GOOGLE_API_KEY) ----
+async function readGoogle(f) {
+  const key = process.env.GOOGLE_API_KEY;
+  if (!key) { console.log(`skip ${f.name}: no GOOGLE_API_KEY yet`); return []; }
+  const q = new URLSearchParams({ key, singleEvents: 'true', orderBy: 'startTime', maxResults: '2500', timeZone: TZ,
+    timeMin: parse(today).toISOString(), timeMax: parse(addDays(last, 1)).toISOString() });
+  const r = await fetch(`https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(f.calendarId)}/events?${q}`);
+  if (!r.ok) { console.log(`skip ${f.name}: HTTP ${r.status}`); return []; }
+  const events = [];
+  for (const e of (await r.json()).items || []) {
+    if (!e.summary || e.status === 'cancelled') continue;
+    const s = e.start.dateTime ? { day: e.start.dateTime.slice(0, 10), time: clock(+e.start.dateTime.slice(11, 13), +e.start.dateTime.slice(14, 16)) } : { day: e.start.date, time: 'All day' };
+    const days = [s.day];
+    if (e.end?.date) for (let d = addDays(s.day, 1); d < e.end.date; d = addDays(d, 1)) days.push(d);
+    let title = e.summary; const m = title.match(/^([^-–]{2,30})\s+[-–]\s+(.+)$/); // "Gulfport - Storytime" -> branch, title
+    let place = e.location || '';
+    if (m) { title = m[2]; if (!place) place = `${m[1]} library`; }
+    events.push({ title, town: guessTown(`${m ? m[1] : ''} ${place} ${e.summary}`, f.town), place, days, time: s.time, category: f.category || 'Library', url: e.htmlLink || f.page, source: f.name });
+  }
+  console.log(`${f.name}: ${events.length} events`);
+  return events;
+}
+
 // ---- put it together ----
 const manual = JSON.parse(await readFile(new URL('data/manual-events.json', ROOT), 'utf8'));
 const { feeds } = JSON.parse(await readFile(new URL('data/sources.json', ROOT), 'utf8'));
 let all = manual.map(e => ({ ...e, days: expand(e) }));
-for (const f of feeds.filter(f => f.enabled && f.url)) {
-  try { all.push(...await readFeed(f)); } catch (err) { console.log(`skip ${f.name}: ${err.message}`); }
+for (const f of feeds.filter(f => f.enabled && (f.url || f.calendarId))) {
+  try { all.push(...await (f.type === 'google' ? readGoogle(f) : readFeed(f))); } catch (err) { console.log(`skip ${f.name}: ${err.message}`); }
 }
 const seen = new Set();
 const events = all
